@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario Veterinaria</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef2f3;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+
+        form {
+            background: #fff;
+            max-width: 900px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 12px rgba(0,0,0,0.1);
+        }
+
+        fieldset {
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        legend {
+            font-weight: bold;
+            color: #444;
+        }
+
+        label {
+            display: block;
+            margin: 10px 0 5px;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        .inline-group {
+            display: flex;
+            gap: 15px;
+        }
+
+        .inline-group > div {
+            flex: 1;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Formulario Completo de Registro Veterinario</h2>
+
+<form action="#" method="post">
+
+    <!-- DATOS DEL DUEÑO -->
+    <fieldset>
+        <legend>Datos del Dueño</legend>
+
+        <div class="inline-group">
+            <div>
+                <label>Nombre completo:</label>
+                <input type="text" name="dueno_nombre" required>
+            </div>
+
+            <div>
+                <label>Cédula / DNI:</label>
+                <input type="text" name="dueno_dni" required>
+            </div>
+        </div>
+
+        <div class="inline-group">
+            <div>
+                <label>Teléfono:</label>
+                <input type="tel" name="dueno_telefono" required>
+            </div>
+
+            <div>
+                <label>Correo electrónico:</label>
+                <input type="email" name="dueno_email">
+            </div>
+        </div>
+
+        <label>Dirección:</label>
+        <input type="text" name="dueno_direccion">
+    </fieldset>
+
+    <!-- DATOS DE LA MASCOTA -->
+    <fieldset>
+        <legend>Datos de la Mascota</legend>
+
+        <div class="inline-group">
+            <div>
+                <label>Nombre:</label>
+                <input type="text" name="mascota_nombre" required>
+            </div>
+            <div>
+                <label>Especie:</label>
+                <select name="mascota_especie">
+                    <option>Perro</option>
+                    <option>Gato</option>
+                    <option>Ave</option>
+                    <option>Roedor</option>
+                    <option>Reptil</option>
+                    <option>Otro</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="inline-group">
+            <div>
+                <label>Raza:</label>
+                <input type="text" name="mascota_raza">
+            </div>
+            <div>
+                <label>Edad (años):</label>
+                <input type="number" name="mascota_edad" min="0">
+            </div>
+            <div>
+                <label>Peso (kg):</label>
+                <input type="number" step="0.1" name="mascota_peso">
+            </div>
+        </div>
+
+        <label>Sexo:</label>
+        <select name="mascota_sexo">
+            <option>Macho</option>
+            <option>Hembra</option>
+            <option>No definido</option>
+        </select>
+
+        <label>¿Está esterilizado?</label>
+        <select name="mascota_esterilizado">
+            <option>Sí</option>
+            <option>No</option>
+        </select>
+    </fieldset>
+
+    <!-- HISTORIAL MÉDICO -->
+    <fieldset>
+        <legend>Historial Médico</legend>
+
+        <label>Vacunas recibidas:</label>
+        <textarea name="vacunas" rows="3" placeholder="Ingrese vacunas aplicadas..."></textarea>
+
+        <label>Alergias conocidas:</label>
+        <textarea name="alergias" rows="3"></textarea>
+
+        <label>Enfermedades previas:</label>
+        <textarea name="enfermedades" rows="3"></textarea>
+
+        <label>Medicamentos que toma actualmente:</label>
+        <textarea name="medicamentos" rows="3"></textarea>
+    </fieldset>
+
+    <!-- SERVICIOS SOLICITADOS -->
+    <fieldset>
+        <legend>Servicios Solicitados</legend>
+
+        <label>Seleccione uno o más servicios:</label>
+        <input type="checkbox" name="servicios" value="Consulta general"> Consulta general<br>
+        <input type="checkbox" name="servicios" value="Vacunación"> Vacunación<br>
+        <input type="checkbox" name="servicios" value="Desparasitación"> Desparasitación<br>
+        <input type="checkbox" name="servicios" value="Grooming / Estética"> Grooming / Estética<br>
+        <input type="checkbox" name="servicios" value="Cirugía"> Cirugía<br>
+        <input type="checkbox" name="servicios" value="Radiografía"> Radiografía<br>
+        <input type="checkbox" name="servicios" value="Análisis de laboratorio"> Análisis de laboratorio<br>
+
+        <label>Motivo detallado de la consulta:</label>
+        <textarea name="motivo_consulta" rows="4" required></textarea>
+    </fieldset>
+
+    <!-- AUTORIZACIÓN -->
+    <fieldset>
+        <legend>Autorización</legend>
+
+        <label>
+            <input type="checkbox" required>
+            Acepto que la información ingresada es correcta y autorizo la atención veterinaria de mi mascota.
+        </label>
+    </fieldset>
+
+    <button type="submit">Enviar Formulario</button>
+
+</form>
+
+</body>
+</html>
